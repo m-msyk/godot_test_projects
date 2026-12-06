@@ -5,6 +5,8 @@ signal resolution_changed(size: Vector2i, fullscreen: bool)
 @onready var option_button: OptionButton = $ValueRow/OptionButton
 @onready var label: Label = $Label
 
+var _highlighted: bool = false
+
 const RESOLUTIONS := [
 	Vector2i(360, 240),
 	Vector2i(720, 480),
@@ -33,21 +35,18 @@ func _hide_dropdown_arrow() -> void:
 func _style_popup() -> void:
 	var popup := option_button.get_popup()
 
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color.BLACK
-	panel_style.border_color = Color.WHITE
-	panel_style.set_border_width_all(1)
-	panel_style.set_corner_radius_all(0)
-
 	var hover_style := StyleBoxFlat.new()
-	hover_style.bg_color = Color.TRANSPARENT
-	hover_style.border_color = Color.TRANSPARENT
-	hover_style.set_border_width_all(0)
+	hover_style.bg_color = UIPalette.PAPER_DARK
+	hover_style.set_corner_radius_all(4)
+	hover_style.anti_aliasing = false
 
-	popup.add_theme_stylebox_override("panel", panel_style)
+	popup.add_theme_stylebox_override("panel", load("res://assets/styles/popup_panel_style.tres") as StyleBox)
 	popup.add_theme_stylebox_override("hover", hover_style)
-	popup.add_theme_color_override("font_color", Color.WHITE)
-	popup.add_theme_color_override("font_hover_color", Color.YELLOW)
+	popup.add_theme_color_override("font_color", UIPalette.TEXT)
+	# the popup measures its width a glyph short with the blanked check icons, which clips the
+	# last character of every item; extra end padding gives it that back
+	popup.add_theme_constant_override("item_end_padding", 10)
+	popup.add_theme_color_override("font_hover_color", UIPalette.ACCENT)
 
 	var img := Image.create(1, 1, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
@@ -75,7 +74,13 @@ func _on_item_selected(index: int) -> void:
 		resolution_changed.emit(RESOLUTIONS[index], false)
 
 func set_highlighted(highlighted: bool) -> void:
-	label.add_theme_color_override("font_color", Color.YELLOW if highlighted else Color.WHITE)
+	_highlighted = highlighted
+	label.add_theme_color_override("font_color", UIPalette.ACCENT if highlighted else UIPalette.TEXT)
+	queue_redraw()
+
+func _draw() -> void:
+	if _highlighted:
+		UIPalette.draw_row_highlight(self)
 
 func adjust(direction: int) -> void:
 	var count := option_button.item_count

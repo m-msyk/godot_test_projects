@@ -5,6 +5,7 @@ class_name InventoryEntry extends VBoxContainer
 @onready var count_label: Label = $Row/Count
 
 var _description: String
+var _highlighted: bool = false
 
 func setup(species: FishSpecies, count: int) -> void:
 	icon_rect.texture = species.icon
@@ -16,6 +17,12 @@ func setup(species: FishSpecies, count: int) -> void:
 func get_description() -> String:
 	return _description
 
+func _draw() -> void:
+	if _highlighted:
+		UIPalette.draw_row_highlight(self)
+
 func set_highlighted(highlighted: bool) -> void:
+	_highlighted = highlighted
+	queue_redraw()
 	fish_name_label.add_theme_color_override("font_color",
-		Color.YELLOW if highlighted else Color.WHITE)
+		UIPalette.ACCENT if highlighted else UIPalette.TEXT)

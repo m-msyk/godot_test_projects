@@ -8,7 +8,11 @@ const DEFAULT_OFFSET: float = 0.25
 @onready var value_label: Label = $ValueLabel
 @onready var label: Label = $Label
 
+var _highlighted: bool = false
+var _grabber_looks: Dictionary = {}
+
 func _ready() -> void:
+	_grabber_looks = UIPalette.style_slider(slider)
 	slider.min_value = -0.25   # 0ms effective
 	slider.max_value = 0.75    # 500ms effective
 	slider.step = 0.01
@@ -27,7 +31,14 @@ func _update_label(value: float) -> void:
 	value_label.text = "%+.0fms" % relative
 
 func set_highlighted(highlighted: bool) -> void:
-	label.add_theme_color_override("font_color", Color.YELLOW if highlighted else Color.WHITE)
+	_highlighted = highlighted
+	label.add_theme_color_override("font_color", UIPalette.ACCENT if highlighted else UIPalette.TEXT)
+	UIPalette.set_slider_focus(slider, _grabber_looks, highlighted)
+	queue_redraw()
+
+func _draw() -> void:
+	if _highlighted:
+		UIPalette.draw_row_highlight(self)
 
 func adjust(direction: int) -> void:
 	slider.value += direction * slider.step

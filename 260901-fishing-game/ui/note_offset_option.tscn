@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cev4f2yyht57m" path="res://assets/ui/tick.png" id="4_5b0sl"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_ldn2x"]
-color = Color(1, 1, 1, 1)
+color = Color(0.42, 0.176, 0.149, 1)
 grow_begin = -1.0
 grow_end = 0.0
 
