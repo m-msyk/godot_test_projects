@@ -1,5 +1,7 @@
 class_name CameraComponent extends Camera3D
 
+@onready var free_roam_pcam: PhantomCamera3D = $"../FreeRoamPCam"
+
 @export var rotation_speed: float = 90.0  # degrees per second
 @export var orbit_distance: float = 13.5
 @export var orbit_height: float = 13.5
@@ -28,11 +30,7 @@ func _process(delta: float) -> void:
 	_update_camera_transform()
 
 func _update_camera_transform() -> void:
-	var player: Node3D = get_parent()
-	var offset := Vector3(
+	free_roam_pcam.follow_offset = Vector3(
 		sin(orbit_angle) * orbit_distance,
 		orbit_height,
-		cos(orbit_angle) * orbit_distance
-	)
-	global_position = player.global_position + offset
-	look_at(player.global_position, Vector3.UP)
+		cos(orbit_angle) * orbit_distance)

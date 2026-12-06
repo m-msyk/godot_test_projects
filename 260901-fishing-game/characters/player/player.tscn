@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://6kmj85gjwl3q"]
+[gd_scene format=4 uid="uid://6kmj85gjwl3q"]
 
 [ext_resource type="Script" uid="uid://tbn0x5v8mwy8" path="res://characters/player/player.gd" id="1_6t5aa"]
 [ext_resource type="Shader" uid="uid://dpmeckvtx4aq" path="res://assets/materials/cel_shader.gdshader" id="2_idpv6"]
@@ -10,15 +10,22 @@
 [ext_resource type="PackedScene" uid="uid://ctnnqwvxwwvcc" path="res://components/FootstepsComponent.tscn" id="5_rpf03"]
 [ext_resource type="PackedScene" uid="uid://wxy2iefjdjte" path="res://ui/menu_ui.tscn" id="5_tuyoq"]
 [ext_resource type="AudioStream" uid="uid://cxsucv7y8carn" path="res://assets/audio/sfx/footstep.mp3" id="6_3t07l"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="12_fpo3a"]
 [ext_resource type="Script" uid="uid://r6cl8a0xd73x" path="res://components/water_ripple_component.gd" id="12_on558"]
 [ext_resource type="Script" uid="uid://dsvwyq5xuny4x" path="res://components/fishing_component.gd" id="13_fishn"]
-[ext_resource type="PackedScene" path="res://fishing/fishing_rod.tscn" id="14_rod"]
+[ext_resource type="PackedScene" uid="uid://doxbrw4djwy7b" path="res://fishing/fishing_rod.tscn" id="14_rod"]
 [ext_resource type="Script" uid="uid://ccv8q7mx4d7vd" path="res://components/dialogic_component.gd" id="15_dlgc"]
-[ext_resource type="Script" path="res://components/occlusion_reveal_component.gd" id="16_reveal"]
+[ext_resource type="Script" uid="uid://d10fptcvmwxdc" path="res://components/occlusion_reveal_component.gd" id="16_reveal"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="17_kyfeq"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="18_5mkjs"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="19_yybc7"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x5dtk"]
 render_priority = 0
 shader = ExtResource("2_idpv6")
+shader_parameter/ramp_count = 0
+shader_parameter/ramp_linear = false
+shader_parameter/ramp_data = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
 shader_parameter/albedo = Color(0.79476964, 0, 0, 1)
 shader_parameter/use_texture = false
 shader_parameter/shading_steps = 2.0
@@ -36,15 +43,22 @@ height = 1.8
 radius = 0.45
 height = 1.8
 
+[sub_resource type="Resource" id="Resource_lv4bx"]
+script = ExtResource("18_5mkjs")
+duration = 1.2
+
+[sub_resource type="Resource" id="Resource_jgd8i"]
+script = ExtResource("19_yybc7")
+
 [node name="Player" type="CharacterBody3D" unique_id=878661318]
-script = ExtResource("1_6t5aa")
 floor_snap_length = 0.9
+script = ExtResource("1_6t5aa")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2031690714]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("CapsuleMesh_qhqgy")
 
-[node name="FishingRod" parent="MeshInstance3D" instance=ExtResource("14_rod")]
+[node name="FishingRod" parent="MeshInstance3D" unique_id=1656023478 instance=ExtResource("14_rod")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=57808218]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -84,13 +98,19 @@ metadata/_custom_type_script = "uid://dmjcduwvhj50c"
 
 [node name="CameraComponent" type="Camera3D" parent="." unique_id=468448109 node_paths=PackedStringArray("menu")]
 unique_name_in_owner = true
-transform = Transform3D(-1, 6.381359e-08, -1.3684867e-07, 0, 0.90630776, 0.4226183, 1.509958e-07, 0.4226183, -0.90630776, 0, 0, 0)
-fov = 50.0
-size = 2.0
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+top_level = true
 script = ExtResource("4_dqkch")
 menu = NodePath("../MenuComponent")
 
-[node name="OcclusionRevealComponent" type="Node" parent="." node_paths=PackedStringArray("camera", "body")]
+[node name="PhantomCameraHost" type="Node" parent="CameraComponent" unique_id=383465520]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("12_fpo3a")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="OcclusionRevealComponent" type="Node" parent="." unique_id=1063170463 node_paths=PackedStringArray("camera", "body")]
 script = ExtResource("16_reveal")
 camera = NodePath("../CameraComponent")
 body = NodePath("..")
@@ -116,3 +136,18 @@ max_bobber_distance = 45.0
 [node name="DialogicComponent" type="Node" parent="FishingComponent" unique_id=1372177301]
 script = ExtResource("15_dlgc")
 metadata/_custom_type_script = "uid://ccv8q7mx4d7vd"
+
+[node name="FreeRoamPCam" type="Node3D" parent="." unique_id=1933200048 node_paths=PackedStringArray("follow_target", "look_at_target")]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+script = ExtResource("17_kyfeq")
+priority = 1
+follow_mode = 2
+follow_target = NodePath("..")
+look_at_mode = 2
+look_at_target = NodePath("..")
+tween_resource = SubResource("Resource_lv4bx")
+camera_3d_resource = SubResource("Resource_jgd8i")
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

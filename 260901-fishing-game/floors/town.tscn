@@ -13,6 +13,9 @@
 [ext_resource type="Script" uid="uid://bdj87id5x5p5r" path="res://world/grass_scatter.gd" id="12_grass"]
 [ext_resource type="Script" uid="uid://rlayyo168xly" path="res://world/cloud_shadows.gd" id="13_clouds"]
 [ext_resource type="Script" uid="uid://6bqyjch2mwip" path="res://world/doorway.gd" id="14_door"]
+[ext_resource type="PackedScene" path="res://world/camera_zone.tscn" id="14_m17to"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="15_5qchf"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="16_pxjjs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_convdoor"]
 size = Vector3(1.66, 3, 1.8)
@@ -52,6 +55,12 @@ size = Vector3(47.157715, 9, 35.544067)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s2j21"]
 size = Vector3(19.26178, 9, 20.651224)
+
+[sub_resource type="Resource" id="Resource_shyh5"]
+script = ExtResource("15_5qchf")
+
+[sub_resource type="Resource" id="Resource_1lt1i"]
+script = ExtResource("16_pxjjs")
 
 [node name="Town" type="Node3D" unique_id=1254196140]
 
@@ -141,5 +150,14 @@ blend_distance = 4.5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.224582, 4.5, -2.820995)
 shape = SubResource("BoxShape3D_s2j21")
 
+[node name="CameraZone" parent="." unique_id=1827432665 instance=ExtResource("14_m17to")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.652515, 43.591755, 38.49874)
+
+[node name="View" parent="CameraZone" index="1"]
+transform = Transform3D(0.58210415, -0.50288415, 0.63895404, 0, 0.78581095, 0.6184668, -0.8131142, -0.36001208, 0.4574238, 20.18314, 23.673069, 4.7225876)
+tween_resource = SubResource("Resource_shyh5")
+camera_3d_resource = SubResource("Resource_1lt1i")
+
 [editable path="Music/MusicArea"]
 [editable path="Music/MusicArea2"]
+[editable path="CameraZone"]
