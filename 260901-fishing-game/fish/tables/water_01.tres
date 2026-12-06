@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FishTable" format=3]
+
+[ext_resource type="Script" path="res://fish/fish_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://fish/fish_table_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://fish/bass.tres" id="3_bass"]
+[ext_resource type="Resource" path="res://fish/catfish.tres" id="4_catfish"]
+[ext_resource type="Resource" path="res://fish/salmon.tres" id="5_salmon"]
+[ext_resource type="Resource" path="res://fish/tuna.tres" id="6_tuna"]
+
+[sub_resource type="Resource" id="Resource_bass"]
+script = ExtResource("2_entry")
+species = ExtResource("3_bass")
+weight = 2.3
+
+[sub_resource type="Resource" id="Resource_catfish"]
+script = ExtResource("2_entry")
+species = ExtResource("4_catfish")
+weight = 5.4
+
+[sub_resource type="Resource" id="Resource_salmon"]
+script = ExtResource("2_entry")
+species = ExtResource("5_salmon")
+weight = 1.1
+rare = true
+
+[sub_resource type="Resource" id="Resource_tuna"]
+script = ExtResource("2_entry")
+species = ExtResource("6_tuna")
+weight = 1.3
+rare = true
+
+[resource]
+script = ExtResource("1_table")
+table_name = "water_01"
+entries = Array[ExtResource("2_entry")]([SubResource("Resource_bass"), SubResource("Resource_catfish"), SubResource("Resource_salmon"), SubResource("Resource_tuna")])
