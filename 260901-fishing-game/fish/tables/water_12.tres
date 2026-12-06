@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="FishTable" format=3]
+
+[ext_resource type="Script" path="res://fish/fish_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://fish/fish_table_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://fish/fish_07.tres" id="s_fish_07"]
+[ext_resource type="Resource" path="res://fish/fish_08.tres" id="s_fish_08"]
+[ext_resource type="Resource" path="res://fish/fish_09.tres" id="s_fish_09"]
+[ext_resource type="Resource" path="res://fish/fish_10.tres" id="s_fish_10"]
+[ext_resource type="Resource" path="res://fish/fish_19.tres" id="s_fish_19"]
+[ext_resource type="Resource" path="res://fish/fish_20.tres" id="s_fish_20"]
+[ext_resource type="Resource" path="res://fish/fish_21.tres" id="s_fish_21"]
+[ext_resource type="Resource" path="res://fish/tuna.tres" id="s_tuna"]
+[ext_resource type="Resource" path="res://fish/fish_24.tres" id="s_fish_24"]
+[ext_resource type="Resource" path="res://fish/fish_32.tres" id="s_fish_32"]
+[ext_resource type="Resource" path="res://fish/fish_33.tres" id="s_fish_33"]
+[ext_resource type="Resource" path="res://fish/fish_34.tres" id="s_fish_34"]
+[ext_resource type="Resource" path="res://fish/fish_35.tres" id="s_fish_35"]
+[ext_resource type="Resource" path="res://fish/fish_36.tres" id="s_fish_36"]
+
+[sub_resource type="Resource" id="e_fish_07"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_07")
+weight = 6.0
+
+[sub_resource type="Resource" id="e_fish_08"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_08")
+weight = 6.0
+
+[sub_resource type="Resource" id="e_fish_09"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_09")
+weight = 6.0
+
+[sub_resource type="Resource" id="e_fish_10"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_10")
+weight = 6.0
+
+[sub_resource type="Resource" id="e_fish_19"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_19")
+weight = 5.0
+
+[sub_resource type="Resource" id="e_fish_20"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_20")
+weight = 5.0
+
+[sub_resource type="Resource" id="e_fish_21"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_21")
+weight = 5.0
+
+[sub_resource type="Resource" id="e_tuna"]
+script = ExtResource("2_entry")
+species = ExtResource("s_tuna")
+weight = 1.5
+rare = true
+
+[sub_resource type="Resource" id="e_fish_24"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_24")
+weight = 1.5
+rare = true
+
+[sub_resource type="Resource" id="e_fish_32"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_32")
+weight = 0.4
+rare = true
+
+[sub_resource type="Resource" id="e_fish_33"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_33")
+weight = 0.4
+rare = true
+
+[sub_resource type="Resource" id="e_fish_34"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_34")
+weight = 0.4
+rare = true
+
+[sub_resource type="Resource" id="e_fish_35"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_35")
+weight = 0.4
+rare = true
+
+[sub_resource type="Resource" id="e_fish_36"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_36")
+weight = 0.15
+rare = true
+required_flag = "legendary_clues_found"
+
+[resource]
+script = ExtResource("1_table")
+table_name = "water_12"
+entries = Array[ExtResource("2_entry")]([SubResource("e_fish_07"), SubResource("e_fish_08"), SubResource("e_fish_09"), SubResource("e_fish_10"), SubResource("e_fish_19"), SubResource("e_fish_20"), SubResource("e_fish_21"), SubResource("e_tuna"), SubResource("e_fish_24"), SubResource("e_fish_32"), SubResource("e_fish_33"), SubResource("e_fish_34"), SubResource("e_fish_35"), SubResource("e_fish_36")])

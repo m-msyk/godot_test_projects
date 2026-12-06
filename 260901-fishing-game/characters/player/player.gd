@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	input_component.update()
 	movement_component.direction = input_component.move_dir
 	movement_component.wants_jump = input_component.jump_pressed
-	movement_component.tick(delta, camera.orbit_angle)
+	movement_component.tick(delta, camera.global_rotation.y)
 	footsteps_component.tick(delta, movement_component.body.velocity, movement_component.speed)
 	water_ripple_component.tick(delta)
 	fishing_component.tick(delta)

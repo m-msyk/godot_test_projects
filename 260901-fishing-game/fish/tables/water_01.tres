@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FishTable" format=3]
+
+[ext_resource type="Script" path="res://fish/fish_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://fish/fish_table_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://fish/fish_11.tres" id="s_fish_11"]
+[ext_resource type="Resource" path="res://fish/sardine.tres" id="s_sardine"]
+[ext_resource type="Resource" path="res://fish/fish_12.tres" id="s_fish_12"]
+[ext_resource type="Resource" path="res://fish/bass.tres" id="s_bass"]
+[ext_resource type="Resource" path="res://fish/fish_10.tres" id="s_fish_10"]
+[ext_resource type="Resource" path="res://fish/fish_23.tres" id="s_fish_23"]
+[ext_resource type="Resource" path="res://fish/salmon.tres" id="s_salmon"]
+
+[sub_resource type="Resource" id="e_fish_11"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_11")
+weight = 6.6
+
+[sub_resource type="Resource" id="e_sardine"]
+script = ExtResource("2_entry")
+species = ExtResource("s_sardine")
+weight = 7.5
+
+[sub_resource type="Resource" id="e_fish_12"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_12")
+weight = 6.4
+
+[sub_resource type="Resource" id="e_bass"]
+script = ExtResource("2_entry")
+species = ExtResource("s_bass")
+weight = 9.8
+
+[sub_resource type="Resource" id="e_fish_10"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_10")
+weight = 8.4
+
+[sub_resource type="Resource" id="e_fish_23"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_23")
+weight = 4.6
+
+[sub_resource type="Resource" id="e_salmon"]
+script = ExtResource("2_entry")
+species = ExtResource("s_salmon")
+weight = 3.0
+
+[resource]
+script = ExtResource("1_table")
+table_name = "water_01"
+entries = Array[ExtResource("2_entry")]([SubResource("e_fish_11"), SubResource("e_sardine"), SubResource("e_fish_12"), SubResource("e_bass"), SubResource("e_fish_10"), SubResource("e_fish_23"), SubResource("e_salmon")])

@@ -31,6 +31,7 @@ MusicManager="*uid://j582l2wwxjhr"
 CursorManager="*uid://ckyo1dyt46gnt"
 TransitionManager="*uid://cin6tyv1uueem"
 WorldState="*uid://dy4qh6asotsq0"
+PhantomCameraManager="*uid://duq6jhf6unyis"
 
 [dialogic]
 
@@ -129,7 +130,7 @@ window/stretch/mode="viewport"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/phantom_camera/plugin.cfg")
 
 [gui]
 

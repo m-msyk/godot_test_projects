@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FishSpecies" format=3]
+
+[ext_resource type="Script" path="res://fish/fish_species.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://chk4flvaqb13b" path="res://assets/2d_objects/fish/bass.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "fish_23"
+display_name = "Fish 23"
+description = "Placeholder description for fish_23."
+icon = ExtResource("2")
+catch_weight = 12
+display_scale = 1.4
+average_length_cm = 80
+base_value = 48

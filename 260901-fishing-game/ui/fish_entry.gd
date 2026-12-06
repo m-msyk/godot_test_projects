@@ -9,6 +9,8 @@ var _description: String
 var _material: ShaderMaterial
 
 func _ready() -> void:
+	# the highlight is an opaque tile, so it has to sit behind the icon, not over it
+	move_child(highlight_border, 0)
 	_material = ShaderMaterial.new()
 	_material.shader = SILHOUETTE_SHADER
 	icon_rect.material = _material

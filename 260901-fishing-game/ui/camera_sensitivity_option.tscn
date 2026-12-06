@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cev4f2yyht57m" path="res://assets/ui/tick.png" id="4_msvhd"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_f8f0r"]
-color = Color(1, 1, 1, 1)
+color = Color(0.42, 0.176, 0.149, 1)
 grow_begin = -1.0
 grow_end = 0.0
 
@@ -23,7 +23,6 @@ text = "Camera Sensitivity"
 
 [node name="HSlider" type="HSlider" parent="."]
 layout_mode = 2
-self_modulate = Color(0.42, 0.176, 0.149, 1)
 size_flags_horizontal = 3
 theme_override_icons/grabber = ExtResource("2_f8f0r")
 theme_override_icons/grabber_highlight = ExtResource("3_70rxu")
