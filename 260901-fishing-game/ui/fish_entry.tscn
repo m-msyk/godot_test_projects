@@ -3,11 +3,12 @@
 [ext_resource type="Script" path="res://ui/fish_entry.gd" id="1_gai7r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_highlight"]
-bg_color = Color(0.42, 0.176, 0.149, 0.16)
+bg_color = Color(0.859, 0.792, 0.647, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+anti_aliasing = false
 
 [node name="FishEntry" type="Control" unique_id=1175965745]
 custom_minimum_size = Vector2(44, 44)

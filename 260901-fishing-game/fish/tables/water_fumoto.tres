@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="FishTable" format=3]
+
+[ext_resource type="Script" path="res://fish/fish_table.gd" id="1_table"]
+[ext_resource type="Script" path="res://fish/fish_table_entry.gd" id="2_entry"]
+[ext_resource type="Resource" path="res://fish/fish_07.tres" id="s_fish_07"]
+[ext_resource type="Resource" path="res://fish/fish_08.tres" id="s_fish_08"]
+[ext_resource type="Resource" path="res://fish/fish_09.tres" id="s_fish_09"]
+[ext_resource type="Resource" path="res://fish/fish_10.tres" id="s_fish_10"]
+[ext_resource type="Resource" path="res://fish/fish_17.tres" id="s_fish_17"]
+[ext_resource type="Resource" path="res://fish/fish_18.tres" id="s_fish_18"]
+[ext_resource type="Resource" path="res://fish/fish_19.tres" id="s_fish_19"]
+
+[sub_resource type="Resource" id="e_fish_07"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_07")
+weight = 9.6
+
+[sub_resource type="Resource" id="e_fish_08"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_08")
+weight = 9.6
+
+[sub_resource type="Resource" id="e_fish_09"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_09")
+weight = 9.6
+
+[sub_resource type="Resource" id="e_fish_10"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_10")
+weight = 9.6
+
+[sub_resource type="Resource" id="e_fish_17"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_17")
+weight = 3.2
+
+[sub_resource type="Resource" id="e_fish_18"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_18")
+weight = 3.2
+
+[sub_resource type="Resource" id="e_fish_19"]
+script = ExtResource("2_entry")
+species = ExtResource("s_fish_19")
+weight = 3.2
+
+[resource]
+script = ExtResource("1_table")
+table_name = "water_fumoto"
+entries = Array[ExtResource("2_entry")]([SubResource("e_fish_07"), SubResource("e_fish_08"), SubResource("e_fish_09"), SubResource("e_fish_10"), SubResource("e_fish_17"), SubResource("e_fish_18"), SubResource("e_fish_19")])

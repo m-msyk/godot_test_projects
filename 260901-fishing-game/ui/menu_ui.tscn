@@ -26,6 +26,7 @@ corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
+anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jlhdk"]
 bg_color = Color(0, 0, 0, 0)
@@ -80,6 +81,7 @@ theme_override_styles/tab_selected = SubResource("StyleBoxFlat_ceemc")
 theme_override_styles/tab_disabled = SubResource("StyleBoxFlat_jlhdk")
 theme_override_styles/tab_focus = SubResource("StyleBoxFlat_r8sdg")
 current_tab = 0
+use_hidden_tabs_for_min_size = true
 tab_0/title = "ENCYCLOPEDIA"
 tab_1/title = "ITEMS"
 tab_2/title = "SETTINGS"
