@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://n2kvidb27yyr" path="res://assets/3d_objects/convenience_store.glb" id="1_store"]
 [ext_resource type="PackedScene" uid="uid://6kmj85gjwl3q" path="res://characters/player/player.tscn" id="2_player"]
 [ext_resource type="Script" uid="uid://6bqyjch2mwip" path="res://world/doorway.gd" id="3_door"]
+[ext_resource type="PackedScene" path="res://world/room_zone.tscn" id="4_roomzone"]
 
 [sub_resource type="Environment" id="Environment_store"]
 background_mode = 1
@@ -14,6 +15,14 @@ tonemap_exposure = 1.7
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_door"]
 size = Vector3(1.6, 4, 7.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q5kpj"]
+resource_local_to_scene = true
+size = Vector3(14.4, 5, 14.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_20ylr"]
+resource_local_to_scene = true
+size = Vector3(3.9, 5, 5.1)
 
 [node name="ConvenienceStore" type="Node3D" unique_id=1923775602]
 
@@ -47,3 +56,26 @@ target_spawn = "from_convenience"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ToTown" unique_id=428986584]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.92967844, 0, -0.93882656)
 shape = SubResource("BoxShape3D_door")
+
+[node name="RoomZones" type="Node3D" parent="." unique_id=334855698]
+
+[node name="ShopZone" parent="RoomZones" unique_id=683465380 instance=ExtResource("4_roomzone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.11, 0, -7.41)
+show_when_inside = Array[NodePath]([NodePath("../../convenience_store/Scene Collection/convenience_store_main")])
+hide_when_inside = Array[NodePath]([NodePath("../../convenience_store/Scene Collection/convenience_store_br")])
+
+[node name="CollisionShape3D" parent="RoomZones/ShopZone" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_q5kpj")
+
+[node name="BathroomZone" parent="RoomZones" unique_id=2102297795 instance=ExtResource("4_roomzone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.11, 0, 2.47)
+show_when_inside = Array[NodePath]([NodePath("../../convenience_store/Scene Collection/convenience_store_br")])
+hide_when_inside = Array[NodePath]([NodePath("../../convenience_store/Scene Collection/convenience_store_main")])
+
+[node name="CollisionShape3D" parent="RoomZones/BathroomZone" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+shape = SubResource("BoxShape3D_20ylr")
+
+[editable path="RoomZones/ShopZone"]
+[editable path="RoomZones/BathroomZone"]
